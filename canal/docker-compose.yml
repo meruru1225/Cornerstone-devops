@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  canal-server:
+    image: canal/canal-server:v1.1.7
+    container_name: canal-server
+    restart: always
+    ports:
+      - "11111:11111"
+    environment:
+      - canal.serverMode=kafka
+      - canal.destinations=canal-1
+      - canal.mq.servers=kafka:9094
+      
+    volumes:
+      - ./instance.properties:/home/admin/canal-server/conf/canal-1/instance.properties
+      
+    networks:
+      - kafka-net
+
+networks:
+  kafka-net:
+    external: true
+    name: kafka_kafka-net
